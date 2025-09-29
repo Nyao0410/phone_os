@@ -203,8 +203,8 @@ class _LauncherHomeState extends State<LauncherHome> {
                       itemBuilder: (context, index) {
                         final app = filtered[index];
                         return DragTarget<int>(
-                          onAccept: (oldIndex) {
-                            widget.onReorder(oldIndex, index);
+                          onAcceptWithDetails: (details) {
+                            widget.onReorder(details.data, index);
                           },
                           builder: (context, candidateData, rejectedData) {
                             return Draggable<int>(
@@ -283,13 +283,11 @@ class _AppIconTile extends StatelessWidget {
   final AppInfo app;
   final bool editMode;
   final void Function(String id) onRemove;
-  final void Function(String id, int direction) onMove;
 
   const _AppIconTile({
     required this.app,
     required this.editMode,
     required this.onRemove,
-    required this.onMove,
   });
 
   @override

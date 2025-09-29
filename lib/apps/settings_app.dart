@@ -52,22 +52,14 @@ class _SettingsAppState extends State<SettingsApp> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text('テーマ', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-            RadioListTile<ThemeMode>(
-              title: const Text('システム'),
-              value: ThemeMode.system,
-              groupValue: _mode,
-              onChanged: (v) => setState(() => _mode = v ?? ThemeMode.system),
-            ),
-            RadioListTile<ThemeMode>(
-              title: const Text('ライト'),
-              value: ThemeMode.light,
-              groupValue: _mode,
-              onChanged: (v) => setState(() => _mode = v ?? ThemeMode.system),
-            ),
-            RadioListTile<ThemeMode>(
-              title: const Text('ダーク'),
-              value: ThemeMode.dark,
-              groupValue: _mode,
+            DropdownButtonFormField<ThemeMode>(
+              initialValue: _mode,
+              decoration: const InputDecoration(border: OutlineInputBorder(), contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8)),
+              items: const [
+                DropdownMenuItem(value: ThemeMode.system, child: Text('システム')),
+                DropdownMenuItem(value: ThemeMode.light, child: Text('ライト')),
+                DropdownMenuItem(value: ThemeMode.dark, child: Text('ダーク')),
+              ],
               onChanged: (v) => setState(() => _mode = v ?? ThemeMode.system),
             ),
             const SizedBox(height: 16),
